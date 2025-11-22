@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadoras - FinanCity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🏦 FinanCity</h1>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="perfil.html">Meu Perfil</a>
+                <a href="historico.html">Histórico</a>
+                <a href="calculadoras.html">Calculadoras</a>
+                <a href="admin.html">Área do Gerente</a>
+                <div id="userInfo" style="display: inline-block;"></div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="calculadoras-section">
+        <div class="container">
+            <h2>Calculadoras Financeiras</h2>
+            
+            <div class="calculadoras-grid">
+                <div class="calculadora-card">
+                    <h3>Antecipação de Parcelas</h3>
+                    <form id="formAntecipacao">
+                        <div class="form-group">
+                            <label>Valor da Parcela (R$):</label>
+                            <input type="number" id="parcelaAntecipacao" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Parcelas Restantes:</label>
+                            <input type="number" id="parcelasRestantes" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Taxa de Juros (% a.m.):</label>
+                            <input type="number" id="taxaAntecipacao" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Quantas Parcelas Antecipar:</label>
+                            <input type="number" id="quantasAntecipar" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Calcular</button>
+                    </form>
+                    <div id="resultadoAntecipacao" class="resultado-calc"></div>
+                </div>
+
+                <div class="calculadora-card">
+                    <h3>Calculadora de Entrada</h3>
+                    <form id="formEntrada">
+                        <div class="form-group">
+                            <label>Valor Total Desejado (R$):</label>
+                            <input type="number" id="valorTotalEntrada" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Quanto Posso Poupar por Mês (R$):</label>
+                            <input type="number" id="poupancaMensal" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Percentual de Entrada Desejado (%):</label>
+                            <input type="number" id="percentualEntrada" value="20" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Calcular</button>
+                    </form>
+                    <div id="resultadoEntrada" class="resultado-calc"></div>
+                </div>
+
+                <div class="calculadora-card">
+                    <h3>Refinanciamento</h3>
+                    <form id="formRefinanciamento">
+                        <div class="form-group">
+                            <label>Saldo Devedor Atual (R$):</label>
+                            <input type="number" id="saldoDevedor" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Taxa Atual (% a.m.):</label>
+                            <input type="number" id="taxaAtual" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Nova Taxa (% a.m.):</label>
+                            <input type="number" id="taxaNova" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Prazo Restante (meses):</label>
+                            <input type="number" id="prazoRestante" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Calcular</button>
+                    </form>
+                    <div id="resultadoRefinanciamento" class="resultado-calc"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FinanCity. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="calculadoras.js"></script>
+</body>
+</html>

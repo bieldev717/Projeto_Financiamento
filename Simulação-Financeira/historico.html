@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Simulações - FinanCity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🏦 FinanCity</h1>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="perfil.html">Meu Perfil</a>
+                <a href="historico.html">Histórico</a>
+                <a href="admin.html">Área do Gerente</a>
+                <div id="userInfo" style="display: inline-block;"></div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="historico-section">
+        <div class="container">
+            <h2>Histórico de Simulações</h2>
+            
+            <div class="filtros-historico">
+                <select id="filtroTipo">
+                    <option value="">Todos os Tipos</option>
+                </select>
+                <select id="ordenacao">
+                    <option value="recente">Mais Recentes</option>
+                    <option value="antigo">Mais Antigas</option>
+                    <option value="maior">Maior Valor</option>
+                    <option value="menor">Menor Valor</option>
+                </select>
+                <button id="btnLimparHistorico" class="btn-secondary">Limpar Histórico</button>
+            </div>
+
+            <div id="listaHistorico" class="lista-historico"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FinanCity. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="auth.js"></script>
+    <script src="historico.js"></script>
+</body>
+</html>

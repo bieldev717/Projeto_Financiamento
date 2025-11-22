@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - FinanCity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🏦 FinanCity</h1>
+            <nav>
+                <a href="index.html">Início</a>
+                <a href="registro.html">Cadastrar</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="login-section">
+        <div class="login-box">
+            <h2>Entrar na Conta</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 1.5rem;">
+                Faça login para acessar o simulador
+            </p>
+            
+            <form id="formLogin">
+                <div class="form-group">
+                    <label for="emailLogin">Email ou CPF:</label>
+                    <input type="text" id="emailLogin" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="senhaLogin">Senha:</label>
+                    <input type="password" id="senhaLogin" required>
+                </div>
+
+                <button type="submit" class="btn-primary">Entrar</button>
+            </form>
+
+            <p style="text-align: center; margin-top: 1rem;">
+                Não tem conta? <a href="registro.html" style="color: #667eea; text-decoration: none; font-weight: bold;">Cadastre-se</a>
+            </p>
+
+            <div id="mensagemErro" class="erro" style="display: none;"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FinanCity. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="auth.js"></script>
+</body>
+</html>

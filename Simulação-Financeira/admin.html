@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - FinanCity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>🔐 Painel Administrativo</h1>
+            <nav>
+                <a href="index.html">Voltar ao Site</a>
+                <a href="#" id="btnLogout">Sair</a>
+            </nav>
+        </div>
+    </header>
+
+    <div id="loginSection" class="login-section">
+        <div class="container">
+            <div class="login-box">
+                <h2>Login de Gerente</h2>
+                <form id="formLogin">
+                    <div class="form-group">
+                        <label for="usuario">Usuário:</label>
+                        <input type="text" id="usuario" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="senha">Senha:</label>
+                        <input type="password" id="senha" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </form>
+                <p id="loginErro" class="erro" style="display: none;"></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="adminPanel" class="admin-panel" style="display: none;">
+        <div class="container">
+            <!-- Nova seção de estatísticas -->
+            <div class="estatisticas-admin" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+                <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 2rem; border-radius: 10px; text-align: center;">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 2.5rem;" id="totalUsuarios">0</h3>
+                    <p>Usuários Cadastrados</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%); color: white; padding: 2rem; border-radius: 10px; text-align: center;">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 2.5rem;" id="totalSimulacoes">0</h3>
+                    <p>Simulações Realizadas</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%); color: white; padding: 2rem; border-radius: 10px; text-align: center;">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 2.5rem;" id="bancoMaisProcurado">-</h3>
+                    <p>Banco Mais Procurado</p>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #dc3545 0%, #c82333 100%); color: white; padding: 2rem; border-radius: 10px; text-align: center;">
+                    <h3 style="margin-bottom: 0.5rem; font-size: 2.5rem;" id="totalSolicitacoes">0</h3>
+                    <p>Solicitações Pendentes</p>
+                </div>
+            </div>
+
+            <!-- Nova seção de solicitações de contato -->
+            <div style="background: #fff; padding: 2rem; border-radius: 10px; margin-bottom: 3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h2 style="margin-bottom: 1rem;">Solicitações de Contato dos Clientes</h2>
+                <p style="color: #666; margin-bottom: 1.5rem;">Quando um cliente clicar em "Contratar", os dados aparecerão aqui para que você repasse aos bancos.</p>
+                
+                <div style="margin-bottom: 1rem;">
+                    <button onclick="filtrarSolicitacoes('todas')" class="btn-secondary" style="margin-right: 0.5rem;">Todas</button>
+                    <button onclick="filtrarSolicitacoes('pendente')" class="btn-secondary" style="margin-right: 0.5rem;">Pendentes</button>
+                    <button onclick="filtrarSolicitacoes('contatado')" class="btn-secondary" style="margin-right: 0.5rem;">Contatados</button>
+                    <button onclick="filtrarSolicitacoes('concluido')" class="btn-secondary">Concluídos</button>
+                </div>
+
+                <div id="listaSolicitacoes"></div>
+            </div>
+
+            <!-- Adicionando seção de configuração de emails dos bancos -->
+            <div style="background: #fff; padding: 2rem; border-radius: 10px; margin-bottom: 3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h2 style="margin-bottom: 1rem;">Configuração de Emails dos Bancos</h2>
+                <p style="color: #666; margin-bottom: 1.5rem;">Configure os emails das instituições para receber notificações automáticas quando clientes solicitarem contratação.</p>
+                
+                <div class="admin-actions" style="margin-bottom: 1rem;">
+                    <button id="btnNovoEmailBanco" class="btn-primary">+ Adicionar Email de Banco</button>
+                </div>
+
+                <div id="formNovoEmailBanco" style="display: none; background: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h3>Configurar Email do Banco</h3>
+                    <form id="formEmailBanco">
+                        <div class="form-group">
+                            <label for="bancoEmailSelect">Selecione o Banco:</label>
+                            <select id="bancoEmailSelect" required></select>
+                        </div>
+                        <div class="form-group">
+                            <label for="emailBanco">Email do Banco:</label>
+                            <input type="email" id="emailBanco" placeholder="contato@banco.com.br" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Salvar Email</button>
+                            <button type="button" id="btnCancelarEmailBanco" class="btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table style="width: 100%; background: white; border-radius: 8px; overflow: hidden;">
+                    <thead>
+                        <tr style="background: #007bff; color: white;">
+                            <th style="padding: 1rem; text-align: left;">Banco</th>
+                            <th style="padding: 1rem; text-align: left;">Email de Contato</th>
+                            <th style="padding: 1rem; text-align: left;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaEmailsBancos"></tbody>
+                </table>
+            </div>
+
+            <!-- Adicionando seção de configuração SMTP -->
+            <div style="background: #fff; padding: 2rem; border-radius: 10px; margin-bottom: 3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h2 style="margin-bottom: 1rem;">Configuração de Servidor de Email (SMTP)</h2>
+                <p style="color: #666; margin-bottom: 1.5rem;">Configure seu servidor SMTP para envio automático de notificações aos bancos.</p>
+                
+                <form id="formSMTP">
+                    <div class="form-group">
+                        <label for="smtpHost">Servidor SMTP:</label>
+                        <input type="text" id="smtpHost" placeholder="smtp.gmail.com" required>
+                        <small style="color: #666;">Ex: smtp.gmail.com, smtp.outlook.com</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="smtpPort">Porta:</label>
+                        <input type="number" id="smtpPort" placeholder="587" value="587" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="smtpUser">Email de Envio:</label>
+                        <input type="email" id="smtpUser" placeholder="seu-email@gmail.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="smtpPass">Senha do Email:</label>
+                        <input type="password" id="smtpPass" placeholder="Sua senha ou senha de app" required>
+                        <small style="color: #666;">Para Gmail, use uma senha de app: <a href="https://myaccount.google.com/apppasswords" target="_blank">Criar senha de app</a></small>
+                    </div>
+                    <button type="submit" class="btn-primary">Salvar Configurações SMTP</button>
+                    <button type="button" id="btnTestarSMTP" class="btn-secondary" style="margin-left: 0.5rem;">Enviar Email de Teste</button>
+                </form>
+            </div>
+
+            <!-- Adicionando seção de histórico de emails enviados -->
+            <div style="background: #fff; padding: 2rem; border-radius: 10px; margin-bottom: 3rem; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                <h2 style="margin-bottom: 1rem;">📧 Histórico de Emails Enviados aos Bancos</h2>
+                <p style="color: #666; margin-bottom: 1.5rem;">Rastreie todos os emails enviados automaticamente para os bancos e veja o status de entrega.</p>
+                
+                <div style="margin-bottom: 1rem;">
+                    <button onclick="filtrarEmails('todos')" class="btn-secondary" style="margin-right: 0.5rem;">Todos</button>
+                    <button onclick="filtrarEmails('enviado')" class="btn-secondary" style="margin-right: 0.5rem; background: #28a745;">Enviados</button>
+                    <button onclick="filtrarEmails('falha')" class="btn-secondary" style="margin-right: 0.5rem; background: #dc3545;">Falhas</button>
+                    <button onclick="filtrarEmails('pendente')" class="btn-secondary" style="background: #ffc107;">Pendentes</button>
+                    <button onclick="exportarLogsEmails()" class="btn-primary" style="float: right;">Exportar Logs</button>
+                </div>
+
+                <div id="listaEmailsEnviados"></div>
+            </div>
+
+            <h2>Tipos de Financiamento</h2>
+            <div class="form-container" style="display: block; margin-bottom: 3rem; background: #f8f9fa; padding: 2rem; border-radius: 8px;">
+                <div class="admin-actions" style="margin-bottom: 1rem;">
+                    <button id="btnNovoTipo" class="btn-primary">+ Adicionar Novo Tipo</button>
+                </div>
+                
+                <div id="formNovoTipo" style="display: none; background: white; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                    <h3>Novo Tipo de Financiamento</h3>
+                    <form id="formTipo">
+                        <div class="form-group">
+                            <label for="nomeExibicao">Nome para Exibição:</label>
+                            <input type="text" id="nomeExibicao" placeholder="Ex: Financiamento de Moto" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="chaveTipo">Chave Interna (sem espaços ou acentos):</label>
+                            <input type="text" id="chaveTipo" placeholder="Ex: moto" pattern="[a-z0-9_]+" required>
+                            <small style="color: #666;">Use apenas letras minúsculas, números e underscore</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="rendaMinimaTipo">Renda Mínima Exigida (R$):</label>
+                            <input type="number" id="rendaMinimaTipo" step="0.01" min="0" required>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary">Salvar Tipo</button>
+                            <button type="button" id="btnCancelarTipo" class="btn-secondary">Cancelar</button>
+                        </div>
+                    </form>
+                </div>
+
+                <table style="width: 100%; background: white; border-radius: 8px; overflow: hidden;">
+                    <thead>
+                        <tr style="background: #007bff; color: white;">
+                            <th style="padding: 1rem; text-align: left;">Nome</th>
+                            <th style="padding: 1rem; text-align: left;">Chave</th>
+                            <th style="padding: 1rem; text-align: left;">Renda Mínima</th>
+                            <th style="padding: 1rem; text-align: left;">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabelaTipos"></tbody>
+                </table>
+            </div>
+
+            <h2>Gerenciar Instituições Financeiras</h2>
+            
+            <div class="admin-actions">
+                <button id="btnNovaBanco" class="btn-primary">+ Adicionar Instituição</button>
+            </div>
+
+            <div id="formNovoItem" class="form-container" style="display: none;">
+                <h3>Nova Instituição Financeira</h3>
+                <form id="formBanco">
+                    <div class="form-group">
+                        <label for="nomeBanco">Nome da Instituição:</label>
+                        <input type="text" id="nomeBanco" required>
+                    </div>
+                    <div id="taxasContainer"></div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Salvar</button>
+                        <button type="button" id="btnCancelar" class="btn-secondary">Cancelar</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="tabela-container">
+                <h3>Instituições Cadastradas</h3>
+                <table id="tabelaBancos">
+                    <thead id="tabelaBancosHeader"></thead>
+                    <tbody id="corpoTabela"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FinanCity - Painel Administrativo</p>
+        </div>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
